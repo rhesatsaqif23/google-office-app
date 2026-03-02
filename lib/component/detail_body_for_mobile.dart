@@ -34,20 +34,20 @@ class DetailBodyForMobile extends StatelessWidget {
             Container(
               width: double.infinity,
               height: 280,
-              decoration: BoxDecoration(
-                color: const Color(0xFFF1F3F4),
-                image: DecorationImage(
-                  image: NetworkImage(office.image),
-                  fit: BoxFit.cover,
-                  onError: (_, __) {},
-                ),
-                boxShadow: const [
+              decoration: const BoxDecoration(
+                color: Color(0xFFF1F3F4),
+                boxShadow: [
                   BoxShadow(
                     color: Color(0x1A000000),
                     blurRadius: 16,
                     offset: Offset(0, 4),
                   ),
                 ],
+              ),
+              child: Image.network(
+                office.image,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const SizedBox(),
               ),
             ),
             // Gradient overlay

@@ -70,14 +70,11 @@ class DetailBodyForWide extends StatelessWidget {
                     // Gambar utama dengan BoxDecoration (Kriteria 2 Skilled)
                     Container(
                       height: 320,
+                      width: double
+                          .infinity, // Memastikan gambar memenuhi lebar kolom
                       decoration: BoxDecoration(
                         color: const Color(0xFFF1F3F4),
                         borderRadius: BorderRadius.circular(20),
-                        image: DecorationImage(
-                          image: NetworkImage(office.image),
-                          fit: BoxFit.cover,
-                          onError: (_, __) {},
-                        ),
                         boxShadow: const [
                           BoxShadow(
                             color: Color(0x1A000000),
@@ -85,6 +82,14 @@ class DetailBodyForWide extends StatelessWidget {
                             offset: Offset(0, 6),
                           ),
                         ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: Image.network(
+                          office.image,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => const SizedBox(),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 16),
