@@ -1,46 +1,109 @@
-# Starter Project Guidance
+# 🌐 Google Offices
 
-Ini adalah starter project submission untuk kelas Belajar Membuat Aplikasi Flutter untuk Pemula.
+A Flutter application that showcases Google office locations around the world, featuring a clean and modern UI with responsive layouts for both mobile and desktop screens.
 
-Untuk menyelesaikan kelas ini, Anda perlu mengerjakan Submission sebagai bentuk evaluasi pemahaman Anda. Submission ini terdiri dari 3 kriteria yang harus Anda selesaikan.
+---
 
-- Kritaria 1: Membuat Halaman Daftar Kantor Google
-- Kriteria 2: Membuat Halaman Detail Kantor Google
-- Kriteria 3: Menerapkan Navigasi & Pengiriman Data
+## ✨ Features
 
-Ada pun informasi penting yang berguna ketika mengerjakan submission ini.
+- **Office Directory** — Browse 10 Google offices across different regions worldwide
+- **Search** — Filter offices by name or address in real time
+- **Detail View** — View full office info including address, phone, region, and coordinates
+- **Responsive Layout** — ListView on mobile, GridView on wider screens (> 700px)
+- **Page Transition** — Smooth slide-up animation when navigating to the detail page
+- **Region Color Coding** — Each region (Europe, Asia Pacific, North America, etc.) has a distinct accent color
 
-1. Anda tidak perlu mengubah susunan folder yang ada di starter project ini.
-2. Untuk menyelesaikan submisison ini, Anda cukup mengubah kode yang ada di berkas [home_page.dart](lib/view/home_page.dart) dan [detail_page.dart](lib/view/detail_page.dart). Fokuslah pada kode yang sudah ditandai sebagai `TODO`.
-3. Ketika sedang mengembangkan fitur halaman detail, Anda tidak perlu mengubah  properties `googleOffice` dan `googleOfficeId` serta constructor `DetailPage`. Ini menjadi tantangan Anda untuk menyelesaikan submission kelas.
+---
 
-    ```dart
-    class DetailPage extends StatelessWidget {
-        // tidak perlu mengubah properties ini.
-        final GoogleOffice googleOffice;
-        final String? googleOfficeId;
+## 🗂️ Project Structure
 
-        DetailPage({super.key, GoogleOffice? googleOffice, this.googleOfficeId})
-            : ...;
+```
+lib/
+├── component/
+│   ├── detail_body_for_mobile.dart    # Detail layout for mobile screens
+│   ├── detail_body_for_wide.dart      # Detail layout for wide screens
+│   ├── google_office_card.dart        # List card widget
+│   ├── google_office_card_for_grid.dart  # Grid card widget
+│   ├── google_office_grid.dart        # GridView wrapper
+│   ├── google_office_list.dart        # ListView wrapper
+│   └── google_search_bar.dart         # Search input widget
+├── model/
+│   ├── google_office.dart             # GoogleOffice data model
+│   └── google_office_data.dart        # Static list of offices
+├── view/
+│   ├── home_page.dart                 # Main listing page (StatefulWidget)
+│   └── detail_page.dart              # Office detail page (StatelessWidget)
+├── app.dart                           # App root widget
+└── main.dart                          # Entry point
+```
 
-        ...
-    }
-    ```
+---
 
-    Namun, kamu boleh mengubah [initializer list](https://dart.dev/language/constructors#use-an-initializer-list) kelas `DetailPage` agar mendapatkan *grading* tinggi sesuai kriteria.
+## 🎨 Design
 
-    ```dart
-    class DetailPage extends StatelessWidget {
-        ...
+- **Color palette** — Google's four brand colors used as region accents
+  - 🔵 Europe — `#4285F4`
+  - 🔴 Asia Pacific — `#EA4335`
+  - 🟢 North America — `#34A853`
+  - 🟡 Latin America — `#FBBC05`
+- **Typography** — Georgia serif for office names, system font for body
+- **Layout** — Flat, minimal UI with subtle borders and no heavy shadows
+- **Responsive** — `LayoutBuilder` switches between `ListView` and `GridView` at 700px breakpoint; AppBar and content share the same `maxWidth: 1000` constraint
 
-        DetailPage({...})
-            // silakan edit initializer list ini agar dapat nilai tinggi.
-            : googleOffice = googleOffice ?? listOfGoogleOffice.first;
+---
 
-        ...
-    }
-    ```
+## 🛠️ Tech Stack
 
-    > **Catatan:**
-    >
-    > Kode `googleOffice = googleOffice ?? listOfGoogleOffice.first;` di atas hanyalah **contoh** implementasi dan **bukanlah solusi yang tepat** untuk lulus dari semua *grading* kriteria.
+- **Flutter** — UI framework
+- **Dart** — Programming language
+- **Material 3** — Design system
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) ≥ 3.0.0
+- Dart ≥ 3.0.0
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/google-offices.git
+
+# Navigate to the project directory
+cd google-offices
+
+# Install dependencies
+flutter pub get
+
+# Run the app
+flutter run
+```
+
+---
+
+## 📦 Build
+
+```bash
+# Android APK
+flutter build apk --release
+
+# iOS
+flutter build ios --release
+
+# Web
+flutter build web --release
+```
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+> Office data and images sourced from [Google Offices](https://careers.google.com/locations/).
