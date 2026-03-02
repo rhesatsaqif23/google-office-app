@@ -198,7 +198,7 @@ class DetailBodyForWide extends StatelessWidget {
                       _InfoRow(
                         icon: Icons.public_outlined,
                         label: 'Region',
-                        value: _regionLabel,
+                        value: office.region,
                         accentColor: _regionColor,
                       ),
                     ],

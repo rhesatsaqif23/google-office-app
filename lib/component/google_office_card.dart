@@ -62,22 +62,6 @@ class GoogleOfficeCard extends StatelessWidget {
                               color: _regionColor,
                             ),
                           ),
-                          loadingBuilder: (_, child, progress) {
-                            if (progress == null) return child;
-                            return Container(
-                              color: const Color(0xFFF1F3F4),
-                              child: Center(
-                                child: SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: _regionColor,
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
                         ),
                       ),
                       // Accent bar kiri di atas gambar

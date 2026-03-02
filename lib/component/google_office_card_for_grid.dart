@@ -63,18 +63,6 @@ class GoogleOfficeCardForGrid extends StatelessWidget {
                             color: _regionColor,
                           ),
                         ),
-                        loadingBuilder: (_, child, progress) {
-                          if (progress == null) return child;
-                          return Container(
-                            color: const Color(0xFFF1F3F4),
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: _regionColor,
-                              ),
-                            ),
-                          );
-                        },
                       ),
                       // Gradient bawah
                       Positioned(
